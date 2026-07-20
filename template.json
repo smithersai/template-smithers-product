@@ -1,0 +1,12 @@
+{
+  "id": "smithers-product",
+  "title": "Smithers Product Service",
+  "description": "Cloudflare-deployable smithers-orchestrator product service with workflow definition and worker entry.",
+  "tags": [
+    "smithers",
+    "cloudflare",
+    "workflow",
+    "worker",
+    "alchemy"
+  ]
+}
