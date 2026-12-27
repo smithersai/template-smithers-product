@@ -12,8 +12,8 @@ describe("worker", () => {
     expect(body).toEqual({ ok: true });
   });
 
-  it("returns 404 for unknown routes", async () => {
-    const req = new Request("http://localhost/unknown");
+  it.each(["/", "/unknown"])("returns 404 for %s", async (path) => {
+    const req = new Request(`http://localhost${path}`);
     const res = await worker.fetch(req, {});
     expect(res.status).toBe(404);
     expect(await res.json()).toEqual({ error: "not found" });
