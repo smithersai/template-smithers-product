@@ -17,8 +17,14 @@ describe("workflow schemas", () => {
     expect(result.success).toBe(true);
   });
 
-  it("rejects negative length", () => {
-    const result = resultSchema.safeParse({ processed: "HELLO", length: -1 });
-    expect(result.success).toBe(false);
+  it("accepts zero length for an empty result", () => {
+    expect(resultSchema.safeParse({ processed: "", length: 0 }).success).toBe(true);
   });
+
+  for (const length of [-1, 1.5, Number.NaN, Number.POSITIVE_INFINITY]) {
+    it(`rejects an invalid result length of ${length}`, () => {
+      const result = resultSchema.safeParse({ processed: "HELLO", length });
+      expect(result.success).toBe(false);
+    });
+  }
 });
