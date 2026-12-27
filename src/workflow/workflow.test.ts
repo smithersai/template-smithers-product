@@ -1,14 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { z } from "zod/v4";
-
-const inputSchema = z.object({
-  message: z.string(),
-});
-
-const resultSchema = z.object({
-  processed: z.string(),
-  length: z.number().int().nonnegative(),
-});
+import { inputSchema, resultSchema } from "./schemas";
 
 describe("workflow schemas", () => {
   it("validates input", () => {

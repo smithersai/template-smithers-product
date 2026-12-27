@@ -16,5 +16,6 @@ describe("worker", () => {
     const req = new Request("http://localhost/unknown");
     const res = await worker.fetch(req, {});
     expect(res.status).toBe(404);
+    expect(await res.json()).toEqual({ error: "not found" });
   });
 });
