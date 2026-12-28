@@ -35,3 +35,12 @@ pnpm deploy
 Append `/health` to the printed Worker URL and check for the same JSON response. If the command prints `(no workers.dev url)`, check the account's workers.dev settings before retrying.
 
 To remove a disposable deployment, verify the account and names again and run `pnpm destroy`. Only do this for resources you intend to delete.
+
+## Worker benchmark
+
+Run `bun run bench` to measure the local Worker handler on a health probe
+and a missing route. It uses prebuilt GET requests, consumes each response
+and verifies its status and body. Each JSON line reports nine warm batches
+and the median in microseconds per request. Compare on the same machine
+and Bun version. These timings exclude networking, deployment and workflow
+execution.

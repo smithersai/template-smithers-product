@@ -3,6 +3,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "bench": "bun scripts/bench-worker.mjs",
     "build": "tsc --noEmit",
     "test": "bun test",
     "typecheck": "tsc --noEmit",
