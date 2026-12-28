@@ -32,7 +32,7 @@ Sign in to the intended Cloudflare account through Alchemy. Before deploying, ch
 pnpm deploy
 ```
 
-Append `/health` to the printed Worker URL and check for the same JSON response. If the command prints `(no workers.dev url)`, check the account's workers.dev settings before retrying.
+Wait for the command to exit successfully. It prints the Worker URL after Alchemy finalizes the deployment. Append `/health` to that URL and check for the same JSON response. If the command prints `(no workers.dev url)`, check the account's workers.dev settings before retrying.
 
 To remove a disposable deployment, verify the account and names again and run `pnpm destroy`. Only do this for resources you intend to delete.
 

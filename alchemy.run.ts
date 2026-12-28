@@ -11,6 +11,5 @@ export const worker = await Worker("template-smithers-product", {
   bindings: {},
 });
 
-console.log(`deployed → ${worker.url ?? "(no workers.dev url)"}`);
-
 await app.finalize();
+console.log(`Worker URL: ${worker.url ?? "(no workers.dev url)"}`);

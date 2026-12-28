@@ -1,9 +1,7 @@
 import { describe, expect, it } from "bun:test";
-import { createWorker } from "./worker";
+import worker from "./worker";
 
 describe("worker", () => {
-  const worker = createWorker();
-
   async function request(path: string) {
     const response = await worker.fetch(new Request(`http://localhost${path}`), {});
     expect(response.headers.get("content-type")?.split(";")[0]).toBe("application/json");
